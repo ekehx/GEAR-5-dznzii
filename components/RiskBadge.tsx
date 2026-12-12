@@ -5,7 +5,7 @@ export function RiskBadge({ level, score }: { level: RiskLevel; score?: number }
   const meta = LEVEL_META[level];
   return (
     <span
-      className={`inline-flex w-fit items-center gap-2 self-start rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ring-1 ${
+      className={`inline-flex w-fit items-center gap-2 self-start rounded-full px-3 py-1 text-xs font-semibold ring-1 ${
         level === "HIGH" || level === "EXTREME" ? "fx-badge-hot" : "fx-badge"
       } ${meta.chip}`}
     >

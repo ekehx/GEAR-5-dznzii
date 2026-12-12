@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useEffects } from "@/components/effects";
 import { PoweredByCoinGecko } from "@/components/PoweredByCoinGecko";
+import { BreadlinesButton } from "@/components/BreadlinesButton";
 import { SharePanel } from "@/components/SharePanel";
 import { RiskBadge } from "@/components/RiskBadge";
 import { TokenAvatar } from "@/components/TokenAvatar";
@@ -74,8 +75,8 @@ function AnswerBody({ text, cards, streaming }: { text: string; cards: MiniMint[
           {mentioned.map((mint) => {
             const card = known.get(mint);
             return (
-              <li key={mint}>
-                <Link href={`/t/${mint}`} className="glass flex items-center gap-3 rounded-2xl p-3 transition hover:border-accent/40">
+              <li key={mint} className="glass rounded-2xl p-3">
+                <Link href={`/t/${mint}`} className="flex items-center gap-3 transition hover:opacity-90">
                   <TokenAvatar src="/card.png" symbol={card?.symbol ?? mint} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium text-white">{card?.name ?? "Open report"}</span>
@@ -85,6 +86,9 @@ function AnswerBody({ text, cards, streaming }: { text: string; cards: MiniMint[
                   </span>
                   {card?.level ? <RiskBadge level={card.level} score={card.score ?? undefined} /> : null}
                 </Link>
+                <div className="mt-3">
+                  <BreadlinesButton mint={mint} />
+                </div>
               </li>
             );
           })}

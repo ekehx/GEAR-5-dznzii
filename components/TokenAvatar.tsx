@@ -6,26 +6,33 @@ export function TokenAvatar({
   src,
   symbol,
   size = "md",
+  glow = false,
 }: {
   src: string | null;
   symbol: string;
   size?: "md" | "lg";
+  glow?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
-  const box = size === "lg" ? "h-14 w-14 rounded-2xl text-lg" : "h-10 w-10 rounded-xl text-xs";
-  if (!src || failed) {
-    return (
-      <span className={`grid shrink-0 place-items-center bg-white/5 font-display text-white/80 ring-1 ring-white/10 ${box}`}>
+  const box = size === "lg" ? "h-16 w-16 text-lg" : "h-10 w-10 text-xs";
+  const face =
+    !src || failed ? (
+      <span className={`grid shrink-0 place-items-center rounded-full bg-white/10 font-semibold text-white ${box}`}>
         {symbol.slice(0, 2).toUpperCase()}
       </span>
+    ) : (
+      <img
+        src={src}
+        alt=""
+        className={`shrink-0 rounded-full object-cover ${box}`}
+        onError={() => setFailed(true)}
+      />
     );
-  }
+
+  if (!glow) return face;
   return (
-    <img
-      src={src}
-      alt=""
-      className={`shrink-0 object-cover ring-1 ring-white/10 ${box}`}
-      onError={() => setFailed(true)}
-    />
+    <span className="grid h-[4.6rem] w-[4.6rem] shrink-0 place-items-center rounded-full shadow-[0_0_28px_rgba(52,211,153,0.45)] ring-2 ring-[#34D399]">
+      {face}
+    </span>
   );
 }

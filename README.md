@@ -10,6 +10,8 @@ GEAR-5 scans a Solana token, answers plain-English questions, and autopsies a wa
 - **Ask GEAR-5.** An agent answers questions about tokens and wallets. It calls CoinGecko tools itself and shows each step (searching, pulling pools, reading price history) before the verdict.
 - **Wallet autopsy.** Paste a wallet. You get a health score, the sharpest holdings, concentration, and a short summary. Holdings come from Helius or Solscan.
 - **Share cards.** Every token, wallet, and agent verdict can be downloaded, copied, or shared to X, Telegram, WhatsApp, Reddit, Farcaster, Bluesky, LinkedIn, and Facebook, in landscape or square.
+- **Ticker search.** Type at least three characters in the search box for Solana token suggestions from CoinGecko, with liquidity so lookalike tickers are easy to tell apart.
+- **Breadlines receipt.** A token report or an agent token card can copy the mint and open Breadlines so you can generate a receipt there.
 
 ## Tech stack
 

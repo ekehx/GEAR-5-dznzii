@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FeedTable } from "@/components/FeedTable";
-import { GlitchTitle } from "@/components/GlitchTitle";
 import { PoweredByCoinGecko } from "@/components/PoweredByCoinGecko";
 import { RiskBadge } from "@/components/RiskBadge";
 import { SearchBox } from "@/components/SearchBox";
@@ -57,10 +56,8 @@ export function Landing() {
   return (
     <main className="relative">
       <section className="mx-auto max-w-6xl px-5 pb-4 pt-14 sm:pt-20">
-        <p className="text-[11px] uppercase tracking-[0.28em] text-ai">AI security analyst for Solana</p>
-        <h1 className="mt-4 font-display text-4xl leading-[0.95] tracking-tight text-white sm:text-6xl">
-          Ask <GlitchTitle variant="hero" /> before you ape.
-        </h1>
+        <p className="text-sm font-medium text-ai">AI security analyst for Solana</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-6xl">Ask GEAR-5 before you ape.</h1>
         <p className="mt-4 max-w-2xl text-base text-white/70 sm:text-lg">
           An AI agent investigates any Solana token or wallet with live CoinGecko data and shows its work.
         </p>

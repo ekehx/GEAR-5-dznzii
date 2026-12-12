@@ -37,7 +37,6 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
   const square = size === "square";
   const logo = 40;
   const pad = square ? 72 : 56;
-  const ring = square ? 720 : 520;
 
   return (
     <div
@@ -93,22 +92,9 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
             left: 0,
             width,
             height,
-            opacity: 0.22,
+            opacity: 0.06,
           }}
         />
-        <svg
-          width={ring}
-          height={ring}
-          viewBox="0 0 640 640"
-          style={{
-            position: "absolute",
-            right: square ? -40 : -70,
-            top: square ? 210 : -36,
-          }}
-        >
-          <circle cx="320" cy="320" r="250" fill="none" stroke={color} strokeWidth="2" opacity="0.45" />
-          <circle cx="320" cy="320" r="208" fill="none" stroke={color} strokeWidth="26" strokeLinecap="round" strokeDasharray="460 900" opacity="0.32" />
-        </svg>
 
         <div
           style={{
@@ -123,38 +109,37 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ display: "flex", fontSize: square ? 30 : 26, letterSpacing: 4, color: "#22D3EE" }}>GEAR-5</div>
-            <div style={{ display: "flex", fontSize: square ? 24 : 20, color: "rgba(255,255,255,0.62)" }}>
+            <div style={{ display: "flex", fontSize: square ? 28 : 22, fontWeight: 600, color: "#E6EAF5" }}>GEAR-5</div>
+            <div style={{ display: "flex", fontSize: square ? 22 : 18, color: "rgba(230,234,245,0.55)" }}>
               Solana token & wallet security intelligence
             </div>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", marginTop: square ? 64 : 28 }}>
-            <div style={{ display: "flex", fontSize: square ? 30 : 24, color: "rgba(255,255,255,0.58)", letterSpacing: 1 }}>{eyebrow}</div>
+          <div style={{ display: "flex", flexDirection: "column", marginTop: square ? 56 : 24 }}>
+            <div style={{ display: "flex", fontSize: square ? 26 : 20, color: "rgba(230,234,245,0.55)" }}>{eyebrow}</div>
             <div
               style={{
                 display: "flex",
-                fontSize: square ? 76 : 58,
-                fontWeight: 700,
-                marginTop: 10,
-                lineHeight: 1.05,
-                color: "#f4f7fb",
+                fontSize: square ? 72 : 52,
+                fontWeight: 600,
+                marginTop: 8,
+                lineHeight: 1.08,
+                color: "#F8FAFC",
                 maxWidth: square ? 980 : 760,
               }}
             >
               {title}
             </div>
             {score || level ? (
-              <div style={{ display: "flex", alignItems: "flex-end", marginTop: square ? 36 : 18 }}>
+              <div style={{ display: "flex", alignItems: "center", marginTop: square ? 32 : 16 }}>
                 {score ? (
                   <div
                     style={{
                       display: "flex",
-                      fontSize: square ? 148 : 112,
-                      fontWeight: 700,
+                      fontSize: square ? 120 : 84,
+                      fontWeight: 600,
                       color,
-                      lineHeight: 0.9,
-                      textShadow: `0 0 28px ${color}`,
+                      lineHeight: 0.95,
                     }}
                   >
                     {score}
@@ -165,19 +150,17 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      marginLeft: score ? 26 : 0,
-                      marginBottom: square ? 18 : 12,
-                      paddingLeft: 22,
-                      paddingRight: 22,
-                      paddingTop: 8,
-                      paddingBottom: 8,
+                      marginLeft: score ? 22 : 0,
+                      paddingLeft: 18,
+                      paddingRight: 18,
+                      paddingTop: 6,
+                      paddingBottom: 6,
                       borderRadius: 999,
-                      background: `${color}24`,
-                      border: `2px solid ${color}`,
+                      background: `${color}22`,
+                      border: `1px solid ${color}`,
                       color,
-                      fontSize: square ? 34 : 28,
-                      fontWeight: 700,
-                      letterSpacing: 2,
+                      fontSize: square ? 28 : 22,
+                      fontWeight: 600,
                     }}
                   >
                     {level}
@@ -220,7 +203,12 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
               style={{ width: logo, height: logo, borderRadius: logo / 2, marginRight: 14 }}
             />
           ) : null}
-          <div style={{ display: "flex", fontSize: square ? 26 : 22, color: "rgba(255,255,255,0.9)" }}>Data by Coingecko API</div>
+          <div style={{ display: "flex", width: 1, height: square ? 28 : 22, background: "rgba(255,255,255,0.16)", marginRight: 16 }} />
+          <div style={{ display: "flex", alignItems: "center", fontSize: square ? 26 : 22, color: "rgba(255,255,255,0.88)" }}>
+            <div style={{ display: "flex" }}>Data by</div>
+            <div style={{ display: "flex", marginLeft: 8, marginRight: 8, color: "#4ade80", fontWeight: 600 }}>Coingecko</div>
+            <div style={{ display: "flex" }}>API</div>
+          </div>
         </div>
       </div>
     </div>

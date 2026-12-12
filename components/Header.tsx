@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GlitchTitle } from "@/components/GlitchTitle";
 
 const LINKS = [
   { href: "/", label: "Scanner" },
@@ -20,7 +19,7 @@ export function Header() {
           <span className="fx-logo grid h-9 w-9 place-items-center rounded-xl bg-accent/10 text-[11px] font-semibold tracking-[0.14em] text-accent ring-1 ring-accent/40 shadow-glow">
             G5
           </span>
-          <GlitchTitle variant="wordmark" className="font-display text-lg tracking-tight text-white" />
+          <span className="text-lg font-semibold tracking-tight text-white">GEAR-5</span>
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2" aria-label="Primary">
           {LINKS.map((link) => {

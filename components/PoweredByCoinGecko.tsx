@@ -24,7 +24,7 @@ export function PoweredByCoinGecko({ className = "", size = 22 }: { className?: 
           onError={() => setShowLogo(false)}
         />
       ) : null}
-      Data by Coingecko API
+      Data by <span className="font-semibold text-[#4ade80]">Coingecko</span> API
     </a>
   );
 }

@@ -66,7 +66,7 @@ export function FeedTable({
                 <TokenAvatar src={row.imageUrl} symbol={row.symbol} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
-                    <p className="truncate font-medium text-white">{row.symbol}</p>
+                    <p className="truncate font-semibold text-white">${row.symbol}</p>
                     <p className="truncate text-sm text-white/40">{row.name}</p>
                   </div>
                   <p className="mt-1 truncate text-xs text-white/45">

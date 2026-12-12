@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Outfit, Syne } from "next/font/google";
+import { IBM_Plex_Mono, Outfit } from "next/font/google";
 import { BackgroundFX } from "@/components/BackgroundFX";
 import { EffectsProvider } from "@/components/effects";
 import { Footer } from "@/components/Footer";
@@ -9,7 +9,7 @@ import { TopBar } from "@/components/TopBar";
 import "./globals.css";
 
 const sans = Outfit({ subsets: ["latin"], variable: "--font-sans" });
-const display = Syne({ subsets: ["latin"], variable: "--font-display" });
+const display = Outfit({ subsets: ["latin"], variable: "--font-display" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
