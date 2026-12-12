@@ -1,6 +1,6 @@
 import "server-only";
 
-export type ProviderName = "anthropic" | "xai";
+export type ProviderName = "anthropic" | "xai" | "gemini";
 
 export class LlmError extends Error {
   readonly status: number;
@@ -33,6 +33,7 @@ export type ToolCall = {
   id: string;
   name: string;
   arguments: Record<string, unknown>;
+  extra?: unknown;
 };
 
 export type ChatMessage =
@@ -50,12 +51,14 @@ export function activeProvider(): ProviderName {
   const raw = process.env.LLM_PROVIDER?.trim().toLowerCase();
   if (!raw || raw === "anthropic") return "anthropic";
   if (raw === "xai") return "xai";
-  throw new LlmError("LLM_PROVIDER must be anthropic or xai.", 500, "config");
+  if (raw === "gemini") return "gemini";
+  throw new LlmError("LLM_PROVIDER must be anthropic, xai or gemini.", 500, "config");
 }
 
 function modelFor(provider: ProviderName): string {
   const custom = process.env.LLM_MODEL?.trim();
   if (custom) return custom;
+  if (provider === "gemini") return "gemini-2.5-flash";
   return provider === "xai" ? "grok-4" : "claude-sonnet-4-5";
 }
 
@@ -64,7 +67,7 @@ export function assertLlmConfigured(): void {
 }
 
 function keyFor(provider: ProviderName): string {
-  const name = provider === "xai" ? "XAI_API_KEY" : "ANTHROPIC_API_KEY";
+  const name = provider === "xai" ? "XAI_API_KEY" : provider === "gemini" ? "GEMINI_API_KEY" : "ANTHROPIC_API_KEY";
   const key = process.env[name]?.trim();
   if (!key) {
     throw new LlmError(
@@ -159,7 +162,7 @@ function fromAnthropic(payload: unknown): LlmTurn {
   return { text: texts.join("\n").trim(), toolCalls };
 }
 
-function toXai(messages: ChatMessage[]): unknown[] {
+function toXai(messages: ChatMessage[], withName = false): unknown[] {
   const out: unknown[] = [];
   for (const message of messages) {
     if (message.role === "system" || message.role === "user") {
@@ -175,12 +178,17 @@ function toXai(messages: ChatMessage[]): unknown[] {
               id: call.id,
               type: "function",
               function: { name: call.name, arguments: JSON.stringify(call.arguments) },
+              extra_content: call.extra,
             }))
           : undefined,
       });
       continue;
     }
-    out.push({ role: "tool", tool_call_id: message.toolCallId, content: message.content });
+    out.push(
+      withName
+        ? { role: "tool", tool_call_id: message.toolCallId, name: message.name, content: message.content }
+        : { role: "tool", tool_call_id: message.toolCallId, content: message.content },
+    );
   }
   return out;
 }
@@ -194,8 +202,9 @@ function fromXai(payload: unknown): LlmTurn {
   for (const call of calls) {
     const row = asRecord(call);
     const fn = asRecord(row.function);
-    if (typeof row.id !== "string" || typeof fn.name !== "string") continue;
-    toolCalls.push({ id: row.id, name: fn.name, arguments: parseArgs(fn.arguments) });
+    if (typeof fn.name !== "string") continue;
+    const callId = typeof row.id === "string" && row.id ? row.id : "call_" + toolCalls.length + "_" + Math.random().toString(36).slice(2, 10);
+    toolCalls.push({ id: callId, name: fn.name, arguments: parseArgs(fn.arguments), extra: row.extra_content });
   }
   return { text, toolCalls };
 }
@@ -240,7 +249,11 @@ export async function completeTurn(messages: ChatMessage[], tools: ToolDef[], ma
 
   let response: Response;
   try {
-    response = await fetch("https://api.x.ai/v1/chat/completions", {
+    response = await fetch(
+      provider === "gemini"
+        ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+        : "https://api.x.ai/v1/chat/completions",
+      {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -250,7 +263,7 @@ export async function completeTurn(messages: ChatMessage[], tools: ToolDef[], ma
         model,
         temperature: 0.2,
         max_tokens: maxTokens,
-        messages: toXai(messages),
+        messages: toXai(messages, provider === "gemini"),
         tools: tools.length
           ? tools.map((tool) => ({
               type: "function",
@@ -268,7 +281,11 @@ export async function completeTurn(messages: ChatMessage[], tools: ToolDef[], ma
   } catch {
     throw new LlmError("Could not reach the model provider. Check the connection and try again.", 502, "upstream");
   }
-  if (!response.ok) rejectStatus(response.status);
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    console.error("[llm]", provider, model, response.status, detail.slice(0, 600));
+    rejectStatus(response.status);
+  }
   return fromXai(await readJson(response));
 }
 

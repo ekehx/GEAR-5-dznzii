@@ -30,6 +30,8 @@ export type RiskInput = {
   fdvUsd: number | null;
   poolAgeHours: number | null;
   poolCount: number | null;
+  totalLiquidityUsd?: number | null;
+  totalVolume24hUsd?: number | null;
   priceChange24hPct: number | null;
   ohlcv: { high: number; low: number; close: number }[];
   security: RiskSecurity | null;
@@ -69,7 +71,8 @@ export function computeRisk(input: RiskInput): RiskResult {
     if (flag) flags.push(flag);
   };
 
-  const liquidity = input.liquidityUsd;
+  const useTotals = input.totalLiquidityUsd != null && input.totalVolume24hUsd != null;
+  const liquidity = useTotals ? (input.totalLiquidityUsd as number) : input.liquidityUsd;
   if (liquidity == null) {
     add(18, {
       label: "Liquidity unknown",
@@ -102,7 +105,7 @@ export function computeRisk(input: RiskInput): RiskResult {
     });
   }
 
-  const volume = input.volume24hUsd;
+  const volume = useTotals ? (input.totalVolume24hUsd as number) : input.volume24hUsd;
   if (volume == null) {
     add(8, {
       label: "24h volume unknown",
@@ -317,7 +320,6 @@ export function computeRisk(input: RiskInput): RiskResult {
     }
   }
 
-  const rounded = Math.max(0, Math.min(100, Math.round(score)));
   if (!flags.some((flag) => flag.severity !== "info")) {
     flags.push({
       label: "No hard flags",
@@ -328,7 +330,7 @@ export function computeRisk(input: RiskInput): RiskResult {
 
   flags.sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity]);
 
-  return { score: rounded, level: levelFor(rounded), flags };
+  return finalize(flags, score);
 }
 
 export type FlowInput = {
@@ -404,7 +406,17 @@ export function applyFlowFlags(base: RiskResult, flow: FlowInput): RiskResult {
     if (calm >= 0) flags.splice(calm, 1);
   }
 
-  const rounded = Math.max(0, Math.min(100, Math.round(score)));
+  flags.sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity]);
+  return finalize(flags, score);
+}
+
+function finalize(flags: RiskFlag[], score: number): RiskResult {
+  const critical = flags.filter((flag) => flag.severity === "critical").length;
+  const high = flags.filter((flag) => flag.severity === "high").length;
+  let floor = 0;
+  if (critical >= 2) floor = 50;
+  else if (critical === 1 || high >= 3) floor = 25;
+  const rounded = Math.max(floor, Math.max(0, Math.min(100, Math.round(score))));
   flags.sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity]);
   return { score: rounded, level: levelFor(rounded), flags };
 }
