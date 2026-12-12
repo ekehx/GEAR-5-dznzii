@@ -163,7 +163,7 @@ export function SharePanel({
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={() => void download()} disabled={busy} className="h-10 rounded-full bg-accent px-4 text-sm font-semibold text-[#14030C] transition hover:brightness-110 disabled:opacity-50">
+        <button type="button" onClick={() => void download()} disabled={busy} className="h-10 rounded-full bg-accent px-4 text-sm font-semibold text-[#05070D] transition hover:brightness-110 disabled:opacity-50">
           Download PNG
         </button>
         <button type="button" onClick={() => void copyImage()} disabled={busy} className="h-10 rounded-full border border-white/15 px-4 text-sm text-white transition hover:border-accent/60 hover:text-accent disabled:opacity-50">

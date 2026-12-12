@@ -3,7 +3,7 @@ import { PoweredByCoinGecko } from "./PoweredByCoinGecko";
 
 export function Footer() {
   return (
-    <footer className="relative z-30 mt-auto border-t border-white/10 bg-[#05060a]">
+    <footer className="relative z-30 mt-auto border-t border-white/10 bg-[#05070D]">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-display text-lg text-white">GEAR-5</p>

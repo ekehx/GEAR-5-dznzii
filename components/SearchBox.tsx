@@ -73,7 +73,7 @@ export function SearchBox() {
           <button
             type="submit"
             disabled={pending !== null}
-            className="h-16 shrink-0 rounded-2xl bg-accent px-8 text-base font-semibold text-[#14030C] transition hover:brightness-110 disabled:opacity-60"
+            className="h-16 shrink-0 rounded-2xl bg-accent px-8 text-base font-semibold text-[#05070D] transition hover:brightness-110 disabled:opacity-60"
           >
             {pending === "scan" ? "Checking…" : "Scan"}
           </button>
@@ -88,7 +88,7 @@ export function SearchBox() {
         </div>
       </div>
       {error ? (
-        <p className="mt-3 text-sm text-[#FF8A3D]" role="status">
+        <p className="mt-3 text-sm text-[#FB923C]" role="status">
           {error}
         </p>
       ) : (

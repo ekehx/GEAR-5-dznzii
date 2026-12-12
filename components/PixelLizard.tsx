@@ -7,12 +7,12 @@ const W = 16;
 const H = 7;
 
 const PALETTE: Record<string, string> = {
-  k: "#14030C",
-  p: "#FF4DDE",
-  h: "#FFB3F0",
-  c: "#7AF0FF",
-  w: "#FFF7FF",
-  d: "#8E1768",
+  k: "#05070D",
+  p: "#22D3EE",
+  h: "#A5F3FC",
+  c: "#22D3EE",
+  w: "#F8FAFC",
+  d: "#5B21B6",
 };
 
 const WALK = [

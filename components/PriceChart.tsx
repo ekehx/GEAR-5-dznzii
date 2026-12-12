@@ -32,14 +32,14 @@ export function PriceChart({ points }: { points: ChartPoint[] }) {
         <AreaChart data={data} margin={{ top: 16, right: 8, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="priceFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FF4DDE" stopOpacity={0.38} />
-              <stop offset="100%" stopColor="#FF4DDE" stopOpacity={0} />
+              <stop offset="0%" stopColor="#22D3EE" stopOpacity={0.38} />
+              <stop offset="100%" stopColor="#22D3EE" stopOpacity={0} />
             </linearGradient>
           </defs>
           <XAxis dataKey="label" hide />
           <YAxis hide domain={["dataMin", "dataMax"]} />
           <Tooltip
-            cursor={{ stroke: "rgba(255,77,222,0.4)" }}
+            cursor={{ stroke: "rgba(34,211,238,0.4)" }}
             contentStyle={{
               background: "#0c1016",
               border: "1px solid rgba(255,255,255,0.1)",
@@ -52,7 +52,7 @@ export function PriceChart({ points }: { points: ChartPoint[] }) {
               return [formatUsd(Number.isFinite(numeric) ? numeric : null), "Close"];
             }}
           />
-          <Area type="monotone" dataKey="close" stroke="#FF4DDE" strokeWidth={2} fill="url(#priceFill)" />
+          <Area type="monotone" dataKey="close" stroke="#22D3EE" strokeWidth={2} fill="url(#priceFill)" />
         </AreaChart>
       </ResponsiveContainer>
     </div>

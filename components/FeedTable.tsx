@@ -59,7 +59,7 @@ export function FeedTable({
             >
               <Link
                 href={`/t/${row.mint}`}
-                className={`group flex items-center gap-3 rounded-2xl border border-transparent px-2 py-3 transition hover:border-white/10 hover:bg-white/[0.04] sm:px-3 ${
+                className={`group flex items-center gap-3 rounded-xl border border-transparent px-2 py-2 transition hover:border-white/10 hover:bg-white/[0.04] sm:px-3 ${
                   flash.has(`${row.mint}-${row.poolName}`) ? "fx-flash" : ""
                 }`}
               >
@@ -76,7 +76,7 @@ export function FeedTable({
                     <span className="px-1.5 text-white/20">·</span>
                     {formatAge(row.poolAgeHours)}
                     <span className="px-1.5 text-white/20">·</span>
-                    <span className={row.priceChange24hPct != null && row.priceChange24hPct < 0 ? "text-[#FF4D6A]" : "text-[#3DDC97]"}>
+                    <span className={row.priceChange24hPct != null && row.priceChange24hPct < 0 ? "text-[#F43F5E]" : "text-[#34D399]"}>
                       {formatPct(row.priceChange24hPct)}
                     </span>
                   </p>

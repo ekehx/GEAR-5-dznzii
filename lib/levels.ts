@@ -5,31 +5,31 @@ export const LEVEL_META: Record<
   { hex: string; chip: string; text: string }
 > = {
   LOW: {
-    hex: "#3DDC97",
-    chip: "bg-[#3DDC97]/15 text-[#3DDC97] ring-[#3DDC97]/35",
-    text: "text-[#3DDC97]",
+    hex: "#34D399",
+    chip: "bg-[#34D399]/15 text-[#34D399] ring-[#34D399]/35",
+    text: "text-[#34D399]",
   },
   MEDIUM: {
-    hex: "#F5C451",
-    chip: "bg-[#F5C451]/15 text-[#F5C451] ring-[#F5C451]/35",
-    text: "text-[#F5C451]",
+    hex: "#FBBF24",
+    chip: "bg-[#FBBF24]/15 text-[#FBBF24] ring-[#FBBF24]/35",
+    text: "text-[#FBBF24]",
   },
   HIGH: {
-    hex: "#FF8A3D",
-    chip: "bg-[#FF8A3D]/15 text-[#FF8A3D] ring-[#FF8A3D]/35",
-    text: "text-[#FF8A3D]",
+    hex: "#FB923C",
+    chip: "bg-[#FB923C]/15 text-[#FB923C] ring-[#FB923C]/35",
+    text: "text-[#FB923C]",
   },
   EXTREME: {
-    hex: "#FF4D6A",
-    chip: "bg-[#FF4D6A]/15 text-[#FF4D6A] ring-[#FF4D6A]/40",
-    text: "text-[#FF4D6A]",
+    hex: "#F43F5E",
+    chip: "bg-[#F43F5E]/15 text-[#F43F5E] ring-[#F43F5E]/40",
+    text: "text-[#F43F5E]",
   },
 };
 
 export const SEVERITY_CHIP: Record<string, string> = {
   info: "bg-white/10 text-white/70 ring-white/15",
-  low: "bg-[#3DDC97]/15 text-[#3DDC97] ring-[#3DDC97]/30",
-  medium: "bg-[#F5C451]/15 text-[#F5C451] ring-[#F5C451]/30",
-  high: "bg-[#FF8A3D]/15 text-[#FF8A3D] ring-[#FF8A3D]/30",
-  critical: "bg-[#FF4D6A]/15 text-[#FF4D6A] ring-[#FF4D6A]/35",
+  low: "bg-[#34D399]/15 text-[#34D399] ring-[#34D399]/30",
+  medium: "bg-[#FBBF24]/15 text-[#FBBF24] ring-[#FBBF24]/30",
+  high: "bg-[#FB923C]/15 text-[#FB923C] ring-[#FB923C]/30",
+  critical: "bg-[#F43F5E]/15 text-[#F43F5E] ring-[#F43F5E]/35",
 };

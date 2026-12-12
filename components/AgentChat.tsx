@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useEffects } from "@/components/effects";
 import { PoweredByCoinGecko } from "@/components/PoweredByCoinGecko";
 import { SharePanel } from "@/components/SharePanel";
@@ -18,6 +18,7 @@ const PROMPTS = [
 ];
 
 const MINT_RE = /[1-9A-HJ-NP-Za-km-z]{32,44}/;
+let bootstrappedQuery = "";
 
 type AgentVerdict = {
   level: RiskLevel;
@@ -101,6 +102,7 @@ export function AgentChat() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const { active } = useEffects();
+  const askRef = useRef<(text: string) => Promise<void>>(async () => {});
 
   async function ask(text: string) {
     const content = text.trim();
@@ -173,6 +175,16 @@ export function AgentChat() {
     }
   }
 
+  askRef.current = ask;
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q")?.trim() ?? "";
+    if (!q || bootstrappedQuery === q) return;
+    bootstrappedQuery = q;
+    setDraft(q);
+    void askRef.current(q);
+  }, []);
+
   return (
     <div className="mx-auto max-w-3xl">
       <form
@@ -196,7 +208,7 @@ export function AgentChat() {
           }}
           rows={4}
           placeholder="Ask about a token, a wallet, or what is trending"
-          className="w-full resize-none rounded-3xl border border-white/15 bg-black/55 px-5 py-4 text-lg text-white outline-none transition placeholder:text-white/30 focus:border-accent/70 focus:shadow-glow focus:ring-4 focus:ring-accent/15"
+          className="w-full resize-none rounded-3xl border border-white/15 bg-panel px-5 py-4 text-lg text-text outline-none transition placeholder:text-muted focus:border-ai/70 focus:shadow-glow-ai focus:ring-4 focus:ring-ai/20"
         />
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {PROMPTS.map((prompt) => (
@@ -207,7 +219,7 @@ export function AgentChat() {
                 setDraft(prompt);
                 void ask(prompt);
               }}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-left text-xs text-white/70 transition hover:border-accent/40 hover:text-white"
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-left text-xs text-white/70 transition hover:border-ai/50 hover:text-white"
             >
               {prompt}
             </button>
@@ -215,7 +227,7 @@ export function AgentChat() {
           <button
             type="submit"
             disabled={pending || !draft.trim()}
-            className="ml-auto h-11 rounded-full bg-accent px-6 text-sm font-semibold text-[#14030C] transition hover:brightness-110 disabled:opacity-50"
+            className="ml-auto h-11 rounded-full bg-ai px-6 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
           >
             {pending ? "Working…" : "Ask"}
           </button>
@@ -226,14 +238,14 @@ export function AgentChat() {
         <div className="mt-8 space-y-3">
           {messages.map((message, index) =>
             message.role === "user" ? (
-              <p key={`${message.role}-${index}`} className="ml-auto max-w-[90%] rounded-2xl bg-accent/10 px-4 py-3 text-sm leading-relaxed text-white">
+              <p key={`${message.role}-${index}`} className="ml-auto max-w-[90%] rounded-2xl bg-ai/15 px-4 py-3 text-sm leading-relaxed text-white">
                 {message.content}
               </p>
             ) : (
               <div key={`${message.role}-${index}`} className={message.meta?.kind === "analysis" ? "glass rounded-3xl p-6" : "max-w-[90%] rounded-2xl bg-white/5 px-4 py-3"}>
                 {message.meta?.kind === "analysis" && message.meta.verdict ? (
                   <div className="mb-4 flex items-center gap-3">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-white/40">Answer</p>
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-ai">Answer</p>
                     <RiskBadge level={message.meta.verdict.level} />
                   </div>
                 ) : null}
@@ -268,11 +280,11 @@ export function AgentChat() {
               transition={{ duration: 0.3 }}
             >
               {step.phase === "start" ? (
-                <span className="mt-0.5 h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-white/20 border-t-accent" />
+                <span className="mt-0.5 h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-white/20 border-t-ai" />
               ) : (
                 <span
                   className={`fx-pop mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] ${
-                    step.phase === "error" ? "bg-[#FF8A3D]/20 text-[#FF8A3D]" : "bg-[#3DDC97]/20 text-[#3DDC97]"
+                    step.phase === "error" ? "bg-[#FB923C]/20 text-[#FB923C]" : "bg-[#34D399]/20 text-[#34D399]"
                   }`}
                 >
                   {step.phase === "error" ? "!" : "✓"}
@@ -288,8 +300,8 @@ export function AgentChat() {
       ) : null}
 
       {error ? (
-        <div className="glass mt-6 rounded-3xl border-[#FF8A3D]/30 p-5" role="alert">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#FF8A3D]">Attention</p>
+        <div className="glass mt-6 rounded-3xl border-[#FB923C]/30 p-5" role="alert">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#FB923C]">Attention</p>
           <p className="mt-2 text-base text-white/80">{error}</p>
         </div>
       ) : null}

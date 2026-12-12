@@ -6,7 +6,7 @@ export function Backdrop() {
   const reduce = useReducedMotion();
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,77,222,0.18),transparent_52%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.18),transparent_52%)]" />
       <motion.div
         className="absolute -left-24 top-8 h-80 w-80 rounded-full bg-accent/20 blur-3xl"
         animate={reduce ? undefined : { x: [0, 48, 0], y: [0, 28, 0] }}

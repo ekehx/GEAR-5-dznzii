@@ -46,7 +46,7 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
         height: `${height}px`,
         display: "flex",
         padding: 3,
-        background: `linear-gradient(140deg, ${color} 0%, rgba(255,77,222,0.55) 28%, rgba(255,255,255,0.08) 70%)`,
+        background: "linear-gradient(140deg, rgba(34,211,238,0.7) 0%, rgba(139,92,246,0.45) 42%, rgba(255,255,255,0.08) 78%)",
       }}
     >
       <div
@@ -55,7 +55,7 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
           flexDirection: "column",
           flexGrow: 1,
           position: "relative",
-          background: "#05060a",
+          background: "#05070D",
           overflow: "hidden",
         }}
       >
@@ -67,7 +67,7 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
             width: square ? 820 : 680,
             height: square ? 820 : 680,
             borderRadius: 999,
-            background: `radial-gradient(circle, ${color}66 0%, ${color}00 68%)`,
+            background: "radial-gradient(circle, rgba(34,211,238,0.34) 0%, rgba(34,211,238,0) 70%)",
             display: "flex",
           }}
         />
@@ -79,7 +79,7 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
             width: square ? 460 : 380,
             height: square ? 460 : 380,
             borderRadius: 999,
-            background: "radial-gradient(circle, rgba(255,77,222,0.34) 0%, rgba(255,77,222,0) 70%)",
+            background: "radial-gradient(circle, rgba(139,92,246,0.34) 0%, rgba(139,92,246,0) 70%)",
             display: "flex",
           }}
         />
@@ -123,7 +123,7 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ display: "flex", fontSize: square ? 30 : 26, letterSpacing: 4, color: "#FF4DDE" }}>GEAR-5</div>
+            <div style={{ display: "flex", fontSize: square ? 30 : 26, letterSpacing: 4, color: "#22D3EE" }}>GEAR-5</div>
             <div style={{ display: "flex", fontSize: square ? 24 : 20, color: "rgba(255,255,255,0.62)" }}>
               Solana token & wallet security intelligence
             </div>
