@@ -70,15 +70,44 @@ A wallet health score flips that idea: healthier books score higher. It weighs e
 
 These are heuristics. They are not a promise that a token or wallet is safe.
 
-## How GEAR-5 uses the CoinGecko API
+## How Coingecko API is used
 
-Calls go to `https://pro-api.coingecko.com/api/v3` with the Pro key on the server. The Solana onchain endpoints in use are:
+CoinGecko is the data core of GEAR-5. Every score, chart, answer and card comes from these calls, all made server-side (the API key never reaches the browser) and cached for about a minute to save credits. All endpoints use the Solana network (`solana`). Calls go to `https://pro-api.coingecko.com/api/v3` with the key sent in the `x-cg-pro-api-key` header. Every page, card and agent answer that shows market data carries the CoinGecko logo and "Data by Coingecko API".
 
-- `GET /onchain/networks/solana/tokens/{address}/info` for token info
-- `GET /onchain/networks/solana/tokens/{address}/pools` for pools, liquidity, volume, and FDV
-- `GET /onchain/networks/solana/trending_pools` for the trending feed
-- `GET /onchain/networks/solana/new_pools` for the new-pool feed
-- `GET /onchain/search/pools` to search by name or symbol
-- `GET /onchain/networks/solana/tokens/{address}/ohlcv/hour` for recent hourly prices
+| Endpoint | What it powers |
+|---|---|
+| `/onchain/networks/solana/tokens/{mint}/info` | Token name, symbol, description, socials and security fields on the report page, in the risk score, and in the agent |
+| `/onchain/networks/solana/tokens/{mint}/pools` | Liquidity, 24h volume, FDV, pool age and pool count, which drive the risk score |
+| `/onchain/networks/solana/trending_pools` | The "Trending pools" feed and the live market strip on the landing page |
+| `/onchain/networks/solana/new_pools` | The "New pools" feed |
+| `/onchain/search/pools` | Ticker and name search with suggestions (every suggestion shows liquidity so lookalike tickers are easy to tell apart) |
+| `/onchain/networks/solana/tokens/{mint}/ohlcv/{timeframe}` | The price chart (1h / 4h / 1d) and the volatility checks in the score |
+| `/onchain/networks/solana/pools/{pool}/trades` | Recent trades, and the buy/sell imbalance flag |
+| `/onchain/networks/solana/tokens/{mint}/top_holders` | Holder concentration, a risk flag |
+| `/onchain/simple/networks/solana/token_price/{mint}` | Price, market cap, 24h volume and 24h change |
+| WebSocket `wss://stream.coingecko.com/v1` | Live price updates on the report page, relayed through a server route, with a polling fallback |
 
-Results are cached in memory for about 60 seconds. Pages that show market data include “Data by Coingecko API”.
+**The AI agent is grounded in these calls.** Each endpoint above is a tool the agent can call. It chooses which ones to use, the app shows every step live, and the answer is written only from the tool results. A risk verdict is shown only when the agent actually analyzed a token or wallet; otherwise it replies in plain text.
+
+## Live demo
+
+https://gear-5-pi.vercel.app
+
+## What was built during the hackathon (from 1 Dec 2026)
+
+Everything in this repository was built from 1 December 2026 for the Long Tail hackathon, AI agents track: the Next.js web app, the CoinGecko-powered token scanner and risk model, the AI agent with its live step timeline, the wallet autopsy, ticker search with suggestions, shareable risk cards, the live price relay and the Breadlines receipt link.
+
+## How Solana is used
+
+- **Onchain data:** every token is a Solana SPL mint, looked up through CoinGecko's onchain endpoints (network `solana`) for pools, liquidity, trades, holders, mint and freeze authority.
+- **Wallet autopsy:** reads a Solana wallet's token holdings through Helius (or Solscan), then prices and risk-scores each holding with CoinGecko data.
+- **Validation:** mints and wallet addresses are checked as base58 Solana addresses before any request is made.
+- **Read-only:** GEAR-5 never asks for a wallet connection, a signature or a payment.
+
+
+## Screenshots
+
+![Landing page](docs/landing.png)
+![Agent investigating a token](docs/agent.png)
+![Token report with share card](docs/report.png)
+![Wallet autopsy](docs/wallet.png)
