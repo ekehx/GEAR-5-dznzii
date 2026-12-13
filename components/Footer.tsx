@@ -11,7 +11,7 @@ export function Footer() {
           <p className="mt-1 text-sm text-white/50">Not financial advice.</p>
         </div>
         <div className="flex flex-col items-start gap-3 sm:items-end">
-          <PoweredByCoinGecko />
+          <PoweredByCoinGecko geckoTerminal />
           <EffectsToggle />
         </div>
       </div>

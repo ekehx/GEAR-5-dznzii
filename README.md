@@ -143,4 +143,4 @@ Per-IP rate limits run in middleware on every API route, with tighter limits on 
 
 ## Credits
 
-Market data by the CoinGecko API. Breadlines is an independent third-party tool linked from token pages.
+Market data by the [CoinGecko API](https://www.coingecko.com/en/api). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). Breadlines is an independent third-party tool linked from token pages.

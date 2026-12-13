@@ -3,10 +3,18 @@
 import Image from "next/image";
 import { useState } from "react";
 
-export function PoweredByCoinGecko({ className = "", size = 22 }: { className?: string; size?: number }) {
+export function PoweredByCoinGecko({
+  className = "",
+  size = 22,
+  geckoTerminal = false,
+}: {
+  className?: string;
+  size?: number;
+  geckoTerminal?: boolean;
+}) {
   const [showLogo, setShowLogo] = useState(true);
 
-  return (
+  const main = (
     <a
       href="https://www.coingecko.com/en/api"
       target="_blank"
@@ -26,5 +34,21 @@ export function PoweredByCoinGecko({ className = "", size = 22 }: { className?: 
       ) : null}
       Data by <span className="font-semibold text-[#4ade80]">Coingecko</span> API
     </a>
+  );
+
+  if (!geckoTerminal) return main;
+
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-4 gap-y-2">
+      {main}
+      <a
+        href="https://www.geckoterminal.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-sm tracking-wide text-white/60 transition hover:text-white"
+      >
+        On-chain data provided by <span className="font-semibold text-white/80">GeckoTerminal</span>
+      </a>
+    </span>
   );
 }
