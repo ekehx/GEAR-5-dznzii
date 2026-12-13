@@ -140,8 +140,9 @@ export function PixelLizard() {
       };
     };
 
-    const lead = make(2.15, false);
-    const pal = make(1.35, true);
+    const narrow = window.matchMedia("(max-width: 700px)").matches;
+    const lead = make(narrow ? 1.25 : 2.15, false);
+    const pal = make(narrow ? 0.85 : 1.35, true);
     const critters = [lead, pal];
     let raf = 0;
     let last = performance.now();

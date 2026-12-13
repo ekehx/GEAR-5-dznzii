@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FeedTable } from "@/components/FeedTable";
 import { PoweredByCoinGecko } from "@/components/PoweredByCoinGecko";
 import { RiskBadge } from "@/components/RiskBadge";
@@ -10,7 +10,13 @@ import { ThinkDemo } from "@/components/ThinkDemo";
 import type { FeedCard, FeedPayload } from "@/lib/types";
 import type { RiskLevel } from "@/lib/score";
 
-const CHIPS = ["Is BONK safe?", "What's trending, and how risky is it?", "Autopsy this wallet"];
+const LORE_CHIP = "What's the lore behind this coin?";
+const LORE_STEM = "What's the lore behind ";
+const CHIPS = [LORE_CHIP, "Is BONK safe?", "Autopsy this wallet"];
+
+function loreNeedsCoin(value: string) {
+  return /^what'?s the lore behind(?:\s+this coin)?\s*\??$/i.test(value.trim());
+}
 const LEVELS: RiskLevel[] = ["LOW", "MEDIUM", "HIGH", "EXTREME"];
 
 function ask(router: ReturnType<typeof useRouter>, question: string) {
@@ -21,7 +27,9 @@ function ask(router: ReturnType<typeof useRouter>, question: string) {
 
 export function Landing() {
   const router = useRouter();
+  const askBox = useRef<HTMLTextAreaElement>(null);
   const [question, setQuestion] = useState("");
+  const [coinHint, setCoinHint] = useState<string | null>(null);
   const [feed, setFeed] = useState<FeedPayload | null>(null);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -55,9 +63,9 @@ export function Landing() {
 
   return (
     <main className="relative">
-      <section className="mx-auto max-w-6xl px-5 pb-4 pt-14 sm:pt-20">
-        <p className="text-sm font-medium text-ai">AI security analyst for Solana</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-6xl">Ask GEAR-5 before you ape.</h1>
+      <section className="mx-auto max-w-6xl px-4 pb-4 pt-10 sm:px-5 sm:pt-16">
+        <p className="text-sm font-medium text-white/50">AI security analyst for Solana</p>
+        <h1 className="mt-3 text-[1.85rem] font-semibold leading-tight tracking-tight text-white sm:text-5xl">Ask GEAR-5 before you ape.</h1>
         <p className="mt-4 max-w-2xl text-base text-white/70 sm:text-lg">
           An AI agent investigates any Solana token or wallet with live CoinGecko data and shows its work.
         </p>
@@ -65,6 +73,12 @@ export function Landing() {
           className="mt-8 max-w-3xl"
           onSubmit={(event) => {
             event.preventDefault();
+            if (loreNeedsCoin(question)) {
+              setQuestion(LORE_STEM);
+              setCoinHint("Add which coin, then ask.");
+              askBox.current?.focus();
+              return;
+            }
             ask(router, question);
           }}
         >
@@ -73,27 +87,45 @@ export function Landing() {
           </label>
           <textarea
             id="ask-gear"
+            ref={askBox}
             value={question}
-            onChange={(event) => setQuestion(event.target.value)}
+            onChange={(event) => {
+              setQuestion(event.target.value);
+              if (coinHint) setCoinHint(null);
+            }}
             rows={3}
             placeholder="Ask about a token or a wallet"
-            className="w-full resize-none rounded-3xl border border-ai/40 bg-panel px-5 py-4 text-lg text-text shadow-glow-ai outline-none placeholder:text-muted focus:border-ai focus:ring-4 focus:ring-ai/25"
+            className="field w-full resize-none rounded-3xl px-4 py-4 text-base text-text placeholder:text-muted sm:px-5 sm:text-lg"
           />
           <div className="mt-3 flex flex-wrap gap-2">
             {CHIPS.map((chip) => (
               <button
                 key={chip}
                 type="button"
-                onClick={() => ask(router, chip)}
-                className="rounded-full border border-ai/30 bg-ai/10 px-3 py-1.5 text-left text-xs text-white/80 transition hover:border-ai hover:text-white"
+                onClick={() => {
+                  if (chip === LORE_CHIP) {
+                    setQuestion(LORE_STEM);
+                    setCoinHint("Add which coin, then ask.");
+                    requestAnimationFrame(() => {
+                      const box = askBox.current;
+                      if (!box) return;
+                      box.focus();
+                      box.setSelectionRange(LORE_STEM.length, LORE_STEM.length);
+                    });
+                    return;
+                  }
+                  ask(router, chip);
+                }}
+                className="rounded-full bg-white/5 px-3 py-1.5 text-left text-xs text-white/75 transition hover:bg-white/10 hover:text-white"
               >
                 {chip}
               </button>
             ))}
-            <button type="submit" className="ml-auto h-11 rounded-full bg-ai px-6 text-sm font-semibold text-white">
+            <button type="submit" className="btn h-11 w-full rounded-full px-6 text-sm sm:ml-auto sm:w-auto">
               Ask
             </button>
           </div>
+          {coinHint ? <p className="mt-3 text-sm text-white/70">{coinHint}</p> : null}
         </form>
         <div id="scan" className="mt-8 max-w-3xl scroll-mt-24">
           <SearchBox />
@@ -102,7 +134,7 @@ export function Landing() {
 
       <ThinkDemo />
 
-      <section className="mx-auto max-w-6xl px-5 py-6">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-5">
         {loading ? (
           <div className="grid gap-3 md:grid-cols-3">
             <div className="h-28 animate-pulse rounded-3xl bg-white/5" />
@@ -141,7 +173,7 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-6">
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-5">
         {feed ? (
           <div className="grid gap-4 xl:grid-cols-2">
             <FeedTable eyebrow="Live" title="Trending pools" rows={feed.trending} />
@@ -150,7 +182,7 @@ export function Landing() {
         ) : null}
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-3 px-5 py-10 md:grid-cols-3">
+      <section className="mx-auto grid max-w-6xl gap-3 px-4 py-10 sm:px-5 md:grid-cols-3">
         <Feature href="/#scan" kicker="Scan" tone="accent" body="Paste a mint for a 0–100 score, flags, and a one-line verdict." />
         <Feature href="/agent" kicker="Ask the agent" tone="ai" body="Ask in plain English. GEAR-5 shows each lookup, then a verdict." />
         <Feature href="/#scan" kicker="Autopsy a wallet" tone="accent" body="Paste a wallet for health, concentration, and the sharpest holdings." />
@@ -162,7 +194,7 @@ export function Landing() {
 function PickCard({ title, row }: { title: string; row: FeedCard | null }) {
   if (!row) return null;
   return (
-    <a href={`/t/${row.mint}`} className="glass rounded-3xl p-5 transition hover:border-accent/40">
+    <a href={`/t/${row.mint}`} className="glass block rounded-3xl p-5 transition hover:brightness-110">
       <p className="text-[11px] uppercase tracking-[0.18em] text-muted">{title}</p>
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="truncate font-display text-2xl text-white">{row.symbol}</p>

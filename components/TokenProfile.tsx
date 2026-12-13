@@ -9,12 +9,12 @@ export function TokenProfile({ report }: { report: ScanReport }) {
   const up = change != null && change >= 0;
 
   return (
-    <section className="relative z-20 overflow-hidden rounded-[28px] border border-white/10 bg-[#0c121c] p-5 shadow-[0_0_80px_rgba(52,211,153,0.07)] sm:p-7">
-      <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-72 rounded-full bg-[#14532d]/50 blur-3xl" />
+    <section className="glass relative z-20 overflow-hidden rounded-[28px] p-4 sm:p-7">
+      <div className="pointer-events-none absolute -right-8 -top-16 h-56 w-64 rounded-full bg-[#14532d]/40 blur-3xl" />
       <div className="relative flex items-center gap-4">
         <TokenAvatar src={report.token.imageUrl} symbol={report.token.symbol} size="lg" glow />
         <div className="min-w-0">
-          <h1 className="truncate text-4xl font-semibold tracking-tight text-white sm:text-5xl">${report.token.symbol}</h1>
+          <h1 className="truncate text-3xl font-semibold tracking-tight text-white sm:text-5xl">${report.token.symbol}</h1>
           <p className="mt-1 truncate text-base text-muted">
             {report.token.name}
             <span className="px-1.5 text-white/25">·</span>
@@ -24,7 +24,7 @@ export function TokenProfile({ report }: { report: ScanReport }) {
       </div>
 
       <div className="relative mt-4 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
           <svg viewBox="0 0 16 16" aria-hidden className="h-3.5 w-3.5" fill="none">
             <path d="M3 4.2h10L11.2 6.4H3.8L3 4.2Zm.8 2.7h7.4L9.4 9.3H2.6l1.2-2.4Zm.8 2.7h7.4L10.2 12H3.4l1.2-2.4Z" fill="currentColor" />
           </svg>
@@ -36,32 +36,25 @@ export function TokenProfile({ report }: { report: ScanReport }) {
         </span>
       </div>
 
-      <div className="relative mt-5 grid grid-cols-2 overflow-hidden rounded-2xl border border-white/10 bg-black/30">
-        <div className="p-4 sm:p-5">
+      <div className="relative mt-5 grid grid-cols-2 overflow-hidden rounded-2xl bg-black/30 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+        <div className="p-4">
           <p className="text-[11px] font-medium tracking-[0.14em] text-muted">PRICE</p>
-          <p className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{formatUsd(report.stats.priceUsd)}</p>
+          <p className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-3xl">{formatUsd(report.stats.priceUsd)}</p>
           {change != null ? (
             <p className={`mt-1 text-sm font-medium ${up ? "text-[#34D399]" : "text-[#F43F5E]"}`}>
               {up ? "▲" : "▼"} {formatPct(change)}
             </p>
           ) : null}
         </div>
-        <div className="border-l border-white/10 p-4 sm:p-5">
+        <div className="p-4 shadow-[inset_1px_0_0_rgba(255,255,255,0.08)]">
           <p className="text-[11px] font-medium tracking-[0.14em] text-muted">FDV</p>
-          <p className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{formatUsd(report.stats.fdvUsd)}</p>
+          <p className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-3xl">{formatUsd(report.stats.fdvUsd)}</p>
           <p className="mt-1 text-sm text-muted">24h Vol: {formatUsd(report.stats.volume24hUsd)}</p>
         </div>
       </div>
-
-      <div className="relative mt-3 grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
-          <p className="text-[11px] font-medium tracking-[0.14em] text-muted">LIQUIDITY</p>
-          <p className="mt-1 text-lg font-semibold text-white">{formatUsd(report.stats.liquidityUsd)}</p>
-        </div>
-        <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
-          <p className="text-[11px] font-medium tracking-[0.14em] text-muted">POOL AGE</p>
-          <p className="mt-1 text-lg font-semibold text-white">{formatAge(report.stats.poolAgeHours)}</p>
-        </div>
+      <div className="relative mt-3 grid grid-cols-2 gap-3 text-sm text-muted">
+        <p>Liquidity {formatUsd(report.stats.liquidityUsd)}</p>
+        <p>Pool age {formatAge(report.stats.poolAgeHours)}</p>
       </div>
 
       {report.token.description ? (
@@ -77,7 +70,7 @@ export function TokenProfile({ report }: { report: ScanReport }) {
         </div>
       ) : null}
 
-      <div className="relative mt-5 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/25 px-3 py-2.5">
+      <div className="relative mt-5 flex items-center justify-between gap-3 rounded-2xl bg-black/25 px-3 py-2.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
         <PoweredByCoinGecko />
         <a
           href="https://www.coingecko.com/en/api"

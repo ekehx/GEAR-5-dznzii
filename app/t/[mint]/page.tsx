@@ -73,7 +73,7 @@ export default async function ReportPage({ params }: PageProps) {
   const pageUrl = `${origin}/t/${report.mint}`;
   const shareText = `GEAR-5: ${report.token.symbol} scores ${report.risk.score}/100 (${report.risk.level}). ${report.verdict} Not financial advice.`;
   return (
-    <main className="rise mx-auto max-w-6xl px-5 py-10 sm:py-14">
+    <main className="rise mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-14">
       <TokenProfile report={report} />
       <div className="mt-6 flex flex-col items-start gap-4 lg:flex-row lg:items-start lg:justify-between">
         <SharePanel

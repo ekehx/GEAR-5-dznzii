@@ -163,17 +163,17 @@ export function SharePanel({
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={() => void download()} disabled={busy} className="h-10 rounded-full bg-accent px-4 text-sm font-semibold text-[#05070D] transition hover:brightness-110 disabled:opacity-50">
+        <button type="button" onClick={() => void download()} disabled={busy} className="btn h-10 rounded-full px-4 text-sm disabled:opacity-50">
           Download PNG
         </button>
-        <button type="button" onClick={() => void copyImage()} disabled={busy} className="h-10 rounded-full border border-white/15 px-4 text-sm text-white transition hover:border-accent/60 hover:text-accent disabled:opacity-50">
+        <button type="button" onClick={() => void copyImage()} disabled={busy} className="h-10 rounded-full px-4 text-sm text-white/70 transition hover:text-white disabled:opacity-50">
           Copy image
         </button>
-        <button type="button" onClick={() => void copyLink()} className="h-10 rounded-full border border-white/15 px-4 text-sm text-white transition hover:border-accent/60 hover:text-accent">
+        <button type="button" onClick={() => void copyLink()} className="h-10 rounded-full px-4 text-sm text-white/70 transition hover:text-white">
           Copy link
         </button>
         {canNative ? (
-          <button type="button" onClick={() => void nativeShare()} disabled={busy} className="h-10 rounded-full border border-white/15 px-4 text-sm text-white transition hover:border-accent/60 hover:text-accent disabled:opacity-50">
+          <button type="button" onClick={() => void nativeShare()} disabled={busy} className="h-10 rounded-full px-4 text-sm text-white/70 transition hover:text-white disabled:opacity-50">
             Share…
           </button>
         ) : null}
@@ -186,7 +186,7 @@ export function SharePanel({
             href={network.build(text, link)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/75 transition hover:border-accent/40 hover:text-white"
+            className="rounded-full bg-white/5 px-3 py-1.5 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
           >
             {network.name}
           </a>

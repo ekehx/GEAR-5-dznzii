@@ -28,9 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AgentPage() {
   return (
-    <main className="rise mx-auto max-w-6xl px-5 py-12 sm:py-16">
-      <p className="text-[11px] uppercase tracking-[0.28em] text-ai">Agent</p>
-      <h1 className="mt-3 font-display text-5xl tracking-tight text-white sm:text-6xl">Ask GEAR-5</h1>
+    <main className="rise mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-16">
+      <p className="text-sm font-medium text-white/50">Agent</p>
+      <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Ask GEAR-5</h1>
       <p className="mt-4 max-w-2xl text-base text-white/60 sm:text-lg">
         Ask about a token or a wallet. GEAR-5 answers in plain text, and gives a verdict only after it looks one up. Not financial advice.
       </p>

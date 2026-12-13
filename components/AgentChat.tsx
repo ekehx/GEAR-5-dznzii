@@ -5,18 +5,19 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useEffects } from "@/components/effects";
 import { PoweredByCoinGecko } from "@/components/PoweredByCoinGecko";
-import { BreadlinesButton } from "@/components/BreadlinesButton";
+import { GeneratedCoinCard } from "@/components/GeneratedCoinCard";
 import { SharePanel } from "@/components/SharePanel";
 import { RiskBadge } from "@/components/RiskBadge";
-import { TokenAvatar } from "@/components/TokenAvatar";
 import type { AgentStep, MiniMint } from "@/lib/types";
 import type { RiskLevel } from "@/lib/score";
 
-const PROMPTS = [
-  "What can you do?",
-  "What is trending, and how risky is it?",
-  "Autopsy this wallet",
-];
+const LORE_PROMPT = "What's the lore behind this coin?";
+const LORE_STEM = "What's the lore behind ";
+const PROMPTS = [LORE_PROMPT, "What can you do?", "Autopsy this wallet"];
+
+function loreNeedsCoin(value: string) {
+  return /^what'?s the lore behind(?:\s+this coin)?\s*\??$/i.test(value.trim());
+}
 
 const MINT_RE = /[1-9A-HJ-NP-Za-km-z]{32,44}/;
 let bootstrappedQuery = "";
@@ -55,7 +56,12 @@ function shareFor(verdict: AgentVerdict) {
 function AnswerBody({ text, cards, streaming }: { text: string; cards: MiniMint[]; streaming?: boolean }) {
   const known = useMemo(() => new Map(cards.map((card) => [card.mint, card])), [cards]);
   const parts = text.split(new RegExp(`(${MINT_RE.source})`, "g"));
-  const mentioned = [...new Set(text.match(new RegExp(MINT_RE.source, "g")) ?? [])];
+  const mentioned = [
+    ...new Set([
+      ...cards.map((card) => card.mint),
+      ...(text.match(new RegExp(MINT_RE.source, "g")) ?? []),
+    ]),
+  ];
 
   return (
     <div>
@@ -71,27 +77,12 @@ function AnswerBody({ text, cards, streaming }: { text: string; cards: MiniMint[
         {streaming ? <span className="fx-caret" aria-hidden /> : null}
       </div>
       {mentioned.length ? (
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {mentioned.map((mint) => {
-            const card = known.get(mint);
-            return (
-              <li key={mint} className="glass rounded-2xl p-3">
-                <Link href={`/t/${mint}`} className="flex items-center gap-3 transition hover:opacity-90">
-                  <TokenAvatar src="/card.png" symbol={card?.symbol ?? mint} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium text-white">{card?.name ?? "Open report"}</span>
-                    <span className="block truncate font-mono text-xs text-white/40">
-                      {card?.symbol ?? mint.slice(0, 4)} · {mint.slice(0, 4)}…{mint.slice(-4)}
-                    </span>
-                  </span>
-                  {card?.level ? <RiskBadge level={card.level} score={card.score ?? undefined} /> : null}
-                </Link>
-                <div className="mt-3">
-                  <BreadlinesButton mint={mint} />
-                </div>
-              </li>
-            );
-          })}
+        <ul className="mt-5 grid gap-4">
+          {mentioned.map((mint) => (
+            <li key={mint}>
+              <GeneratedCoinCard mint={mint} fallback={known.get(mint)} />
+            </li>
+          ))}
         </ul>
       ) : null}
     </div>
@@ -105,12 +96,26 @@ export function AgentChat() {
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [coinHint, setCoinHint] = useState<string | null>(null);
+  const questionRef = useRef<HTMLTextAreaElement>(null);
   const { active } = useEffects();
   const askRef = useRef<(text: string) => Promise<void>>(async () => {});
 
   async function ask(text: string) {
     const content = text.trim();
     if (!content || pending) return;
+    if (loreNeedsCoin(content)) {
+      setDraft(LORE_STEM);
+      setCoinHint("Add which coin, then ask.");
+      requestAnimationFrame(() => {
+        const box = questionRef.current;
+        if (!box) return;
+        box.focus();
+        box.setSelectionRange(LORE_STEM.length, LORE_STEM.length);
+      });
+      return;
+    }
+    setCoinHint(null);
     const nextMessages = [...messages, { role: "user" as const, content }];
     setMessages(nextMessages);
     setDraft("");
@@ -185,6 +190,11 @@ export function AgentChat() {
     const q = new URLSearchParams(window.location.search).get("q")?.trim() ?? "";
     if (!q || bootstrappedQuery === q) return;
     bootstrappedQuery = q;
+    if (loreNeedsCoin(q)) {
+      setDraft(LORE_STEM);
+      setCoinHint("Add which coin, then ask.");
+      return;
+    }
     setDraft(q);
     void askRef.current(q);
   }, []);
@@ -202,8 +212,12 @@ export function AgentChat() {
         </label>
         <textarea
           id="question"
+          ref={questionRef}
           value={draft}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            if (coinHint) setCoinHint(null);
+          }}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.shiftKey) {
               event.preventDefault();
@@ -212,7 +226,7 @@ export function AgentChat() {
           }}
           rows={4}
           placeholder="Ask about a token, a wallet, or what is trending"
-          className="w-full resize-none rounded-3xl border border-white/15 bg-panel px-5 py-4 text-lg text-text outline-none transition placeholder:text-muted focus:border-ai/70 focus:shadow-glow-ai focus:ring-4 focus:ring-ai/20"
+          className="field w-full resize-none rounded-3xl px-4 py-4 text-base text-text placeholder:text-muted sm:px-5 sm:text-lg"
         />
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {PROMPTS.map((prompt) => (
@@ -220,10 +234,22 @@ export function AgentChat() {
               key={prompt}
               type="button"
               onClick={() => {
+                if (loreNeedsCoin(prompt)) {
+                  setDraft(LORE_STEM);
+                  setCoinHint("Add which coin, then ask.");
+                  requestAnimationFrame(() => {
+                    const box = questionRef.current;
+                    if (!box) return;
+                    box.focus();
+                    box.setSelectionRange(LORE_STEM.length, LORE_STEM.length);
+                  });
+                  return;
+                }
+                setCoinHint(null);
                 setDraft(prompt);
                 void ask(prompt);
               }}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-left text-xs text-white/70 transition hover:border-ai/50 hover:text-white"
+              className="rounded-full bg-white/5 px-3 py-1.5 text-left text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               {prompt}
             </button>
@@ -231,18 +257,19 @@ export function AgentChat() {
           <button
             type="submit"
             disabled={pending || !draft.trim()}
-            className="ml-auto h-11 rounded-full bg-ai px-6 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+            className="btn h-11 w-full rounded-full px-6 text-sm disabled:opacity-50 sm:ml-auto sm:w-auto"
           >
             {pending ? "Working…" : "Ask"}
           </button>
         </div>
+        {coinHint ? <p className="mt-3 text-sm text-white/70">{coinHint}</p> : null}
       </form>
 
       {messages.length ? (
         <div className="mt-8 space-y-3">
           {messages.map((message, index) =>
             message.role === "user" ? (
-              <p key={`${message.role}-${index}`} className="ml-auto max-w-[90%] rounded-2xl bg-ai/15 px-4 py-3 text-sm leading-relaxed text-white">
+              <p key={`${message.role}-${index}`} className="ml-auto max-w-[90%] rounded-2xl bg-white/10 px-4 py-3 text-sm leading-relaxed text-white">
                 {message.content}
               </p>
             ) : (

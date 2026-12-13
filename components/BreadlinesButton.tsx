@@ -43,7 +43,7 @@ export function BreadlinesButton({ mint }: { mint: string }) {
       <button
         type="button"
         onClick={() => void onClick()}
-        className="inline-flex h-11 items-center gap-2 rounded-full border border-accent/60 px-4 text-sm font-semibold text-accent transition hover:bg-accent/10"
+        className="btn h-11 w-full gap-2 rounded-full px-4 text-sm sm:w-auto"
       >
         <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="M7 3.5h7.5L19 8v12.5H7z" />

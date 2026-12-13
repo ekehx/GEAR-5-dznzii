@@ -4,24 +4,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/", label: "Scanner" },
-  { href: "/agent", label: "Ask GEAR-5" },
-  { href: "/#scan", label: "Wallet" },
+  { href: "/", label: "Scanner", short: "Scan" },
+  { href: "/agent", label: "Ask GEAR-5", short: "Ask" },
+  { href: "/#scan", label: "Wallet", short: "Wallet" },
 ];
 
 export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#05070D]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href="/" className="flex items-center gap-3">
-          <span className="fx-logo grid h-9 w-9 place-items-center rounded-xl bg-accent/10 text-[11px] font-semibold tracking-[0.14em] text-accent ring-1 ring-accent/40 shadow-glow">
+    <header className="sticky top-0 z-40 bg-[#05070D]/90 shadow-[inset_0_-1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-5">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5">
+          <span className="btn grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[10px] font-semibold text-white">
             G5
           </span>
-          <span className="text-lg font-semibold tracking-tight text-white">GEAR-5</span>
+          <span className="truncate text-base font-semibold tracking-tight text-white sm:text-lg">GEAR-5</span>
         </Link>
-        <nav className="flex items-center gap-1 sm:gap-2" aria-label="Primary">
+        <nav className="flex items-center gap-0.5 sm:gap-2" aria-label="Primary">
           {LINKS.map((link) => {
             const active =
               link.href === "/"
@@ -33,11 +33,12 @@ export function Header() {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium tracking-wide transition sm:text-sm ${
+                className={`rounded-full px-2.5 py-1.5 text-[13px] font-medium transition sm:px-3 sm:text-sm ${
                   active ? "bg-white/10 text-white" : "text-white/55 hover:text-white"
                 }`}
               >
-                {link.label}
+                <span className="sm:hidden">{link.short}</span>
+                <span className="hidden sm:inline">{link.label}</span>
               </Link>
             );
           })}

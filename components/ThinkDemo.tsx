@@ -44,7 +44,7 @@ export function ThinkDemo() {
   const verdict = !active || tick >= 7;
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-10">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-10">
       <p className="text-[11px] uppercase tracking-[0.22em] text-ai">Watch GEAR-5 think</p>
       <h2 className="mt-2 font-display text-3xl text-white">Recorded example, 12 Dec 2026</h2>
       <p className="mt-2 text-sm text-white/60">Replayed from a real run. Live scores change with market data.</p>
@@ -69,7 +69,7 @@ export function ThinkDemo() {
           })}
         </ol>
         {verdict ? (
-          <div className="mt-5 rounded-2xl border border-ai/30 bg-ai/10 p-4">
+          <div className="mt-5 rounded-2xl bg-white/[0.04] p-4">
             <div className="flex items-center gap-3">
               <p className="text-[11px] uppercase tracking-[0.18em] text-ai">Verdict</p>
               <RiskBadge level="MEDIUM" />

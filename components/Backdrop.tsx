@@ -8,12 +8,12 @@ export function Backdrop() {
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.18),transparent_52%)]" />
       <motion.div
-        className="absolute -left-24 top-8 h-80 w-80 rounded-full bg-accent/20 blur-3xl"
+        className="absolute -left-24 top-8 h-80 w-80 rounded-full bg-white/5 blur-3xl"
         animate={reduce ? undefined : { x: [0, 48, 0], y: [0, 28, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute right-[-4rem] top-40 h-96 w-96 rounded-full bg-accent/10 blur-3xl"
+        className="absolute right-[-4rem] top-40 h-96 w-96 rounded-full bg-white/[0.03] blur-3xl"
         animate={reduce ? undefined : { x: [0, -36, 0], y: [0, 46, 0] }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />

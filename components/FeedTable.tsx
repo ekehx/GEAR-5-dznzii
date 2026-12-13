@@ -59,7 +59,7 @@ export function FeedTable({
             >
               <Link
                 href={`/t/${row.mint}`}
-                className={`group flex items-center gap-3 rounded-xl border border-transparent px-2 py-2 transition hover:border-white/10 hover:bg-white/[0.04] sm:px-3 ${
+                className={`group flex min-w-0 items-center gap-3 rounded-xl px-1 py-2 transition hover:bg-white/[0.04] sm:px-2 ${
                   flash.has(`${row.mint}-${row.poolName}`) ? "fx-flash" : ""
                 }`}
               >

@@ -178,13 +178,13 @@ export function SearchBox() {
             autoCapitalize="off"
             autoCorrect="off"
             disabled={pending !== null}
-            className="h-16 w-full rounded-2xl border border-white/15 bg-black/55 px-5 font-mono text-base text-white outline-none transition placeholder:text-white/30 focus:border-accent/70 focus:shadow-glow focus:ring-4 focus:ring-accent/15 disabled:opacity-60"
+            className="field h-12 w-full rounded-2xl px-4 font-mono text-base text-white placeholder:text-white/30 disabled:opacity-60 sm:h-14 sm:px-5"
           />
           {open ? (
             <ul
               id={listId}
               role="listbox"
-              className="absolute z-30 mt-2 max-h-80 w-full overflow-auto rounded-2xl border border-white/10 bg-panel p-1 shadow-glow"
+              className="glass absolute z-30 mt-2 max-h-72 w-full overflow-auto rounded-2xl p-1"
             >
               {loading ? (
                 <li className="space-y-2 p-2">
@@ -229,20 +229,11 @@ export function SearchBox() {
             </ul>
           ) : null}
         </div>
-        <div className="flex gap-3">
-          <button
-            type="submit"
-            disabled={pending !== null}
-            className="h-16 shrink-0 rounded-2xl bg-accent px-8 text-base font-semibold text-[#05070D] transition hover:brightness-110 disabled:opacity-60"
-          >
+        <div className="grid grid-cols-2 gap-2 sm:flex">
+          <button type="submit" disabled={pending !== null} className="btn h-12 rounded-2xl px-4 text-sm sm:h-14 sm:px-8 sm:text-base">
             {pending === "scan" ? "Checking…" : "Scan"}
           </button>
-          <button
-            type="button"
-            onClick={onWallet}
-            disabled={pending !== null}
-            className="h-16 shrink-0 rounded-2xl border border-white/15 px-5 text-base font-semibold text-white transition hover:border-accent/60 hover:text-accent disabled:opacity-60"
-          >
+          <button type="button" onClick={onWallet} disabled={pending !== null} className="btn h-12 rounded-2xl px-3 text-sm sm:h-14 sm:px-5 sm:text-base">
             Analyze wallet
           </button>
         </div>

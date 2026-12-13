@@ -2,6 +2,16 @@ import { COINGECKO_LOGO } from "./og-logo";
 
 export type OgSize = "landscape" | "square";
 
+export type OgTokenInfo = {
+  imageUrl: string | null;
+  price: string;
+  change: string | null;
+  changeUp: boolean;
+  fdv: string;
+  volume: string;
+  about: string;
+};
+
 export type OgCardCopy = {
   eyebrow: string;
   title: string;
@@ -10,6 +20,7 @@ export type OgCardCopy = {
   body: string;
   color: string;
   size: OgSize;
+  token?: OgTokenInfo;
 };
 
 const GRID_SVG =

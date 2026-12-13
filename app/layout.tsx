@@ -39,12 +39,13 @@ export const viewport: Viewport = {
   themeColor: "#05070D",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${sans.variable} ${display.variable} ${mono.variable} bg-ink font-sans text-white antialiased`}>
+      <body className={`${sans.variable} ${display.variable} ${mono.variable} overflow-x-hidden bg-ink font-sans text-white antialiased`}>
         <EffectsProvider>
           <BackgroundFX />
           <PixelLizard />
