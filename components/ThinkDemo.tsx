@@ -6,11 +6,11 @@ import { PoweredByCoinGecko } from "@/components/PoweredByCoinGecko";
 import { RiskBadge } from "@/components/RiskBadge";
 
 const QUESTION = "Is BONK safe?";
-const STEPS = ["Reading token info", "Pulling pools", "Reading price history", "Scoring risk"];
+const STEPS = ["Reading token info", "Pulling pools", "Scoring risk"];
 const REASONS = [
-  "Liquidity is real, but FDV sits well above the pool.",
-  "24h volume is busy relative to that depth.",
-  "The tape is jumpy enough to stay a medium read.",
+  "Mint and freeze authority are both revoked.",
+  "Over 1 million holders; the top 10 hold about 40% of supply.",
+  "Fully diluted value sits far above pool liquidity, which keeps it at MEDIUM.",
 ];
 
 export function ThinkDemo() {
@@ -46,7 +46,8 @@ export function ThinkDemo() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-10">
       <p className="text-[11px] uppercase tracking-[0.22em] text-ai">Watch GEAR-5 think</p>
-      <h2 className="mt-2 font-display text-3xl text-white">Sample run</h2>
+      <h2 className="mt-2 font-display text-3xl text-white">Recorded example, 12 Dec 2026</h2>
+      <p className="mt-2 text-sm text-white/60">Replayed from a real run. Live scores change with market data.</p>
       <div className="glass mt-5 rounded-3xl p-5 sm:p-6">
         <p className="font-mono text-sm text-white/80">
           {typed}
