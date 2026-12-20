@@ -14,7 +14,7 @@ export function TokenProfile({ report }: { report: ScanReport }) {
       <div className="relative flex items-center gap-4">
         <TokenAvatar src={report.token.imageUrl} symbol={report.token.symbol} size="lg" glow />
         <div className="min-w-0">
-          <h1 className="truncate text-3xl font-semibold tracking-tight text-white sm:text-5xl">${report.token.symbol}</h1>
+          <h1 className="truncate text-3xl font-semibold tracking-tight text-white sm:text-5xl">${report.token.symbol.toUpperCase()}</h1>
           <p className="mt-1 truncate text-base text-muted">
             {report.token.name}
             <span className="px-1.5 text-white/25">·</span>
@@ -42,7 +42,7 @@ export function TokenProfile({ report }: { report: ScanReport }) {
           <p className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-3xl">{formatUsd(report.stats.priceUsd)}</p>
           {change != null ? (
             <p className={`mt-1 text-sm font-medium ${up ? "text-[#34D399]" : "text-[#F43F5E]"}`}>
-              {up ? "▲" : "▼"} {formatPct(change)}
+              {formatPct(change)}
             </p>
           ) : null}
         </div>

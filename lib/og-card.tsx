@@ -43,7 +43,10 @@ export function ogDimensions(size: OgSize): { width: number; height: number } {
   return size === "square" ? { width: 1200, height: 1200 } : { width: 1200, height: 630 };
 }
 
-export function GearOgCard({ eyebrow, title, score, level, body, color, size }: OgCardCopy) {
+export function GearOgCard({ eyebrow, title, score, level, body, color, size, token }: OgCardCopy) {
+  if (token) {
+    return <TokenShareCard eyebrow={eyebrow} title={title} score={score} level={level} color={color} size={size} token={token} />;
+  }
   const { width, height } = ogDimensions(size);
   const square = size === "square";
   const logo = 40;
@@ -216,6 +219,249 @@ export function GearOgCard({ eyebrow, title, score, level, body, color, size }: 
           ) : null}
           <div style={{ display: "flex", width: 1, height: square ? 28 : 22, background: "rgba(255,255,255,0.16)", marginRight: 16 }} />
           <div style={{ display: "flex", alignItems: "center", fontSize: square ? 26 : 22, color: "rgba(255,255,255,0.88)" }}>
+            <div style={{ display: "flex" }}>Data by</div>
+            <div style={{ display: "flex", marginLeft: 8, marginRight: 8, color: "#4ade80", fontWeight: 600 }}>Coingecko</div>
+            <div style={{ display: "flex" }}>API</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function clipAbout(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > 40 ? cut.slice(0, space) : cut).trim()}...`;
+}
+
+function TokenShareCard({
+  eyebrow,
+  title,
+  score,
+  level,
+  color,
+  size,
+  token,
+}: {
+  eyebrow: string;
+  title: string;
+  score: string | null;
+  level: string | null;
+  color: string;
+  size: OgSize;
+  token: OgTokenInfo;
+}) {
+  const { width, height } = ogDimensions(size);
+  const square = size === "square";
+  const avatar = square ? 132 : 96;
+  const about = clipAbout(token.about, square ? 360 : 190);
+
+  return (
+    <div
+      style={{
+        width: `${width}px`,
+        height: `${height}px`,
+        display: "flex",
+        padding: 3,
+        background: "linear-gradient(145deg, #f4f4f5 0%, #6b6b6b 20%, #111111 48%, #cfcfcf 100%)",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          flexGrow: 1,
+          position: "relative",
+          background: "#08090c",
+          overflow: "hidden",
+          paddingTop: square ? 56 : 32,
+          paddingLeft: square ? 56 : 40,
+          paddingRight: square ? 56 : 40,
+          paddingBottom: square ? 32 : 24,
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: -90,
+            right: -50,
+            width: square ? 460 : 320,
+            height: square ? 460 : 320,
+            borderRadius: 999,
+            background: "radial-gradient(circle, rgba(52,211,153,0.22) 0%, rgba(52,211,153,0) 72%)",
+            display: "flex",
+          }}
+        />
+
+        <div style={{ display: "flex", alignItems: "center", position: "relative" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: avatar + 12,
+              height: avatar + 12,
+              borderRadius: 999,
+              border: "3px solid #34D399",
+              marginRight: square ? 24 : 18,
+            }}
+          >
+            {token.imageUrl ? (
+              <img
+                src={token.imageUrl}
+                width={avatar}
+                height={avatar}
+                style={{ width: avatar, height: avatar, borderRadius: 999, objectFit: "cover" }}
+              />
+            ) : (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: avatar,
+                  height: avatar,
+                  borderRadius: 999,
+                  background: "rgba(255,255,255,0.08)",
+                  color: "#F8FAFC",
+                  fontSize: square ? 36 : 28,
+                  fontWeight: 600,
+                }}
+              >
+                {eyebrow.slice(0, 2).toUpperCase()}
+              </div>
+            )}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", fontSize: square ? 72 : 56, fontWeight: 600, color: "#F8FAFC", lineHeight: 1 }}>
+              ${eyebrow.toUpperCase()}
+            </div>
+            <div style={{ display: "flex", marginTop: 8, fontSize: square ? 26 : 22, color: "rgba(230,234,245,0.58)" }}>
+              {title} · Solana
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", marginTop: square ? 22 : 16, position: "relative" }}>
+          <div
+            style={{
+              display: "flex",
+              paddingLeft: 14,
+              paddingRight: 14,
+              paddingTop: 5,
+              paddingBottom: 5,
+              borderRadius: 999,
+              background: "rgba(255,255,255,0.06)",
+              color: "rgba(230,234,245,0.82)",
+              fontSize: square ? 22 : 18,
+            }}
+          >
+            Solana
+          </div>
+          {level ? (
+            <div
+              style={{
+                display: "flex",
+                marginLeft: 10,
+                paddingLeft: 14,
+                paddingRight: 14,
+                paddingTop: 5,
+                paddingBottom: 5,
+                borderRadius: 999,
+                border: `1px solid ${color}`,
+                color,
+                fontSize: square ? 22 : 18,
+                fontWeight: 600,
+              }}
+            >
+              {level}
+              {score ? ` ${score}` : ""}
+            </div>
+          ) : null}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            marginTop: square ? 22 : 16,
+            borderRadius: 18,
+            border: "1px solid rgba(255,255,255,0.08)",
+            background: "rgba(0,0,0,0.32)",
+            position: "relative",
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, padding: square ? 24 : 16 }}>
+            <div style={{ display: "flex", fontSize: square ? 18 : 14, letterSpacing: 1.6, color: "#8B93A7" }}>PRICE</div>
+            <div style={{ display: "flex", marginTop: 6, fontSize: square ? 46 : 36, fontWeight: 600, color: "#F8FAFC" }}>{token.price}</div>
+            {token.change ? (
+              <div style={{ display: "flex", marginTop: 4, fontSize: square ? 22 : 18, color: token.changeUp ? "#34D399" : "#F43F5E" }}>
+                {token.change}
+              </div>
+            ) : null}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              flexGrow: 1,
+              padding: square ? 24 : 16,
+              borderLeft: "1px solid rgba(255,255,255,0.08)",
+            }}
+          >
+            <div style={{ display: "flex", fontSize: square ? 18 : 14, letterSpacing: 1.6, color: "#8B93A7" }}>FDV</div>
+            <div style={{ display: "flex", marginTop: 6, fontSize: square ? 46 : 36, fontWeight: 600, color: "#F8FAFC" }}>{token.fdv}</div>
+            <div style={{ display: "flex", marginTop: 4, fontSize: square ? 22 : 18, color: "rgba(230,234,245,0.58)" }}>
+              24h Vol: {token.volume}
+            </div>
+          </div>
+        </div>
+
+        {about ? (
+          <div style={{ display: "flex", flexDirection: "column", marginTop: square ? 22 : 14, position: "relative" }}>
+            <div style={{ display: "flex", fontSize: square ? 16 : 13, letterSpacing: 1.6, color: "#8B93A7" }}>ABOUT</div>
+            <div
+              style={{
+                display: "flex",
+                marginTop: 6,
+                fontSize: square ? 24 : 18,
+                lineHeight: 1.35,
+                color: "rgba(230,234,245,0.7)",
+              }}
+            >
+              {about}
+            </div>
+          </div>
+        ) : null}
+
+        <div style={{ display: "flex", flexGrow: 1 }} />
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            marginTop: square ? 18 : 12,
+            paddingTop: 12,
+            paddingBottom: 12,
+            paddingLeft: 14,
+            paddingRight: 14,
+            borderRadius: 16,
+            border: "1px solid rgba(255,255,255,0.08)",
+            background: "rgba(0,0,0,0.28)",
+            position: "relative",
+          }}
+        >
+          {COINGECKO_LOGO ? (
+            <img
+              src={COINGECKO_LOGO}
+              width={32}
+              height={32}
+              style={{ width: 32, height: 32, borderRadius: 16, marginRight: 12 }}
+            />
+          ) : null}
+          <div style={{ display: "flex", width: 1, height: 18, background: "rgba(255,255,255,0.16)", marginRight: 12 }} />
+          <div style={{ display: "flex", alignItems: "center", fontSize: square ? 22 : 18, color: "rgba(255,255,255,0.88)" }}>
             <div style={{ display: "flex" }}>Data by</div>
             <div style={{ display: "flex", marginLeft: 8, marginRight: 8, color: "#4ade80", fontWeight: 600 }}>Coingecko</div>
             <div style={{ display: "flex" }}>API</div>

@@ -1,8 +1,24 @@
 import { ImageResponse } from "next/og";
 import { isCoinGeckoError } from "@/lib/coingecko";
+import { formatPct, formatUsd } from "@/lib/format";
 import { LEVEL_META } from "@/lib/levels";
-import { GearOgCard, ogDimensions, ogSize } from "@/lib/og-card";
+import { GearOgCard, ogDimensions, ogSize, type OgTokenInfo } from "@/lib/og-card";
 import { scanToken } from "@/lib/scan";
+
+async function imageDataUri(url: string | null): Promise<string | null> {
+  if (!url || !/^https:\/\//i.test(url)) return null;
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
+    if (!response.ok) return null;
+    const type = response.headers.get("content-type") ?? "image/png";
+    if (!type.startsWith("image/")) return null;
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (bytes.length === 0 || bytes.length > 400_000) return null;
+    return `data:${type};base64,${bytes.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,6 +32,7 @@ export async function GET(request: Request, context: { params: Promise<{ mint: s
   let level: string | null = "STANDBY";
   let verdict = "Solana token & wallet security intelligence. Not financial advice.";
   let color = "#FF4DDE";
+  let token: OgTokenInfo | undefined;
 
   try {
     const report = await scanToken(mint);
@@ -25,6 +42,16 @@ export async function GET(request: Request, context: { params: Promise<{ mint: s
     level = report.risk.level;
     verdict = report.verdict.slice(0, 180);
     color = LEVEL_META[report.risk.level].hex;
+    const change = report.stats.priceChange24hPct;
+    token = {
+      imageUrl: await imageDataUri(report.token.imageUrl),
+      price: formatUsd(report.stats.priceUsd),
+      change: change == null ? null : formatPct(change),
+      changeUp: (change ?? 0) >= 0,
+      fdv: formatUsd(report.stats.fdvUsd),
+      volume: formatUsd(report.stats.volume24hUsd),
+      about: (report.token.description ?? "").replace(/\s+/g, " ").trim().slice(0, 420),
+    };
   } catch (error) {
     if (isCoinGeckoError(error) && error.code === "invalid_mint") {
       verdict = "That address is not a Solana mint.";
@@ -40,7 +67,7 @@ export async function GET(request: Request, context: { params: Promise<{ mint: s
 
   const { width, height } = ogDimensions(size);
   return new ImageResponse(
-    <GearOgCard eyebrow={symbol} title={name} score={score} level={level} body={verdict} color={color} size={size} />,
+    <GearOgCard eyebrow={symbol} title={name} score={score} level={level} body={verdict} color={color} size={size} token={token} />,
     { width, height },
   );
 }
