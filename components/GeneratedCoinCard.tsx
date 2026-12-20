@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AskHover, coinAskPrompts } from "@/components/AskHover";
 import { BreadlinesButton } from "@/components/BreadlinesButton";
 import { TokenAvatar } from "@/components/TokenAvatar";
 import { TokenProfile } from "@/components/TokenProfile";
@@ -30,8 +31,12 @@ export function GeneratedCoinCard({ mint, fallback }: { mint: string; fallback?:
 
   if (report) {
     return (
-      <div>
+      <div className="ask-hover">
         <TokenProfile report={report} />
+        <AskHover
+          kicker={`Ask GEAR-5 about ${report.token.symbol.toUpperCase()}`}
+          prompts={coinAskPrompts(report.token.symbol, report.mint, report.risk.score)}
+        />
         <div className="mt-3">
           <BreadlinesButton mint={mint} />
         </div>

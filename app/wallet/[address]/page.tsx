@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AskHover, askHref } from "@/components/AskHover";
 import { ErrorPanel } from "@/components/ErrorPanel";
 import { Gauge } from "@/components/Gauge";
 import { RiskBadge } from "@/components/RiskBadge";
@@ -91,6 +92,15 @@ export default async function WalletPage({ params }: PageProps) {
           </span>
         </div>
         <p className="mt-8 font-display text-3xl text-white">No token holdings found</p>
+        <AskHover
+          kicker="Ask GEAR-5 about this wallet"
+          prompts={[
+            {
+              label: "What's in this wallet?",
+              question: `What tokens are in wallet ${report.address}?`,
+            },
+          ]}
+        />
         <div className="mt-8">
           <PoweredByCoinGecko />
         </div>
@@ -110,6 +120,19 @@ export default async function WalletPage({ params }: PageProps) {
         </div>
         <RiskBadge level={report.level} />
       </div>
+      <AskHover
+        kicker="Ask GEAR-5 about this wallet"
+        prompts={[
+          {
+            label: "Autopsy this wallet",
+            question: `Autopsy wallet ${report.address}.`,
+          },
+          {
+            label: "Riskiest holding?",
+            question: `What is the riskiest holding in wallet ${report.address}?`,
+          },
+        ]}
+      />
       <div className="mt-6">
         <SharePanel
           pageUrl={pageUrl}
@@ -154,10 +177,10 @@ export default async function WalletPage({ params }: PageProps) {
         ) : (
           <ul className="space-y-2">
             {report.holdings.map((holding) => (
-              <li key={holding.mint}>
+              <li key={holding.mint} className="ask-hover rounded-2xl transition hover:bg-white/5 sm:flex sm:items-center sm:gap-2 sm:pr-2">
                 <Link
                   href={`/t/${holding.mint}`}
-                  className="flex items-center gap-3 rounded-2xl px-3 py-3 transition hover:bg-white/5"
+                  className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-3"
                 >
                   <TokenAvatar src="/card.png" symbol={holding.symbol} />
                   <span className="min-w-0 flex-1">
@@ -170,6 +193,12 @@ export default async function WalletPage({ params }: PageProps) {
                   ) : (
                     <span className="text-xs text-white/40">Unscored</span>
                   )}
+                </Link>
+                <Link
+                  href={askHref(`Is ${holding.symbol} safe? Look up ${holding.mint}.`)}
+                  className="ask-chip ask-row-action mb-2 ml-3 inline-flex shrink-0 rounded-full px-3 py-1.5 text-xs text-white/80 sm:mb-0 sm:ml-0"
+                >
+                  Ask about {holding.symbol}
                 </Link>
               </li>
             ))}
@@ -184,12 +213,20 @@ export default async function WalletPage({ params }: PageProps) {
         ) : (
           <ul className="space-y-3">
             {report.dangerous.map((holding) => (
-              <li key={holding.mint} className="glass rounded-3xl p-5">
+              <li key={holding.mint} className="ask-hover glass rounded-3xl p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Link href={`/t/${holding.mint}`} className="font-display text-xl text-white hover:text-accent">
                     {holding.symbol}
                   </Link>
-                  {holding.level && holding.score != null ? <RiskBadge level={holding.level} score={holding.score} /> : null}
+                  <div className="flex items-center gap-2">
+                    {holding.level && holding.score != null ? <RiskBadge level={holding.level} score={holding.score} /> : null}
+                    <Link
+                      href={askHref(`Why is ${holding.symbol} risky in wallet ${report.address}? Look up ${holding.mint}.`)}
+                      className="ask-chip ask-row-action rounded-full px-3 py-1.5 text-xs text-white/80"
+                    >
+                      Ask about {holding.symbol}
+                    </Link>
+                  </div>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">{holding.reason}</p>
               </li>

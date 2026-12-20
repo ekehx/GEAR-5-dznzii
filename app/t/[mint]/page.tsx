@@ -4,6 +4,7 @@ import { Gauge } from "@/components/Gauge";
 import { PriceChart } from "@/components/PriceChart";
 import { RiskBadge } from "@/components/RiskBadge";
 import { SearchBox } from "@/components/SearchBox";
+import { AskHover, coinAskPrompts } from "@/components/AskHover";
 import { TokenProfile } from "@/components/TokenProfile";
 import { SEVERITY_CHIP } from "@/lib/levels";
 import { presentError } from "@/lib/messages";
@@ -74,7 +75,13 @@ export default async function ReportPage({ params }: PageProps) {
   const shareText = `GEAR-5: ${report.token.symbol} scores ${report.risk.score}/100 (${report.risk.level}). ${report.verdict} Not financial advice.`;
   return (
     <main className="rise mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-14">
-      <TokenProfile report={report} />
+      <div className="ask-hover">
+        <TokenProfile report={report} />
+        <AskHover
+          kicker={`Ask GEAR-5 about ${report.token.symbol.toUpperCase()}`}
+          prompts={coinAskPrompts(report.token.symbol, report.mint, report.risk.score)}
+        />
+      </div>
       <div className="mt-6 flex flex-col items-start gap-4 lg:flex-row lg:items-start lg:justify-between">
         <SharePanel
           pageUrl={pageUrl}
